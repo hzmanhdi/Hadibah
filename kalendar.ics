@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hadibah//Jemputan Walimatul Urus//MS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:walimatul-urus-adibah-hazman-20271127@hzmanhdi.github.io
+DTSTAMP:20261129T000000Z
+DTSTART:20271127T040000Z
+DTEND:20271127T080000Z
+SUMMARY:Walimatul Urus Adibah & Hazman
+LOCATION:Astana Fartisha\, Kampung Changkat Larang\, 31650 Lahat\, Perak
+DESCRIPTION:Majlis perkahwinan Adibah Binti Rozali & Hazman Hadi Bin M. Khiro
+ l Amin. https://hzmanhdi.github.io/Hadibah/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Esok: Walimatul Urus Adibah & Hazman
+END:VALARM
+END:VEVENT
+END:VCALENDAR
