@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Kad Jemputan Fizikal – Adibah &amp; Hazman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+/* Print card, A5 portrait with 3 mm bleed on every side (154 × 216 mm per page).
+   Same identity as the website: blush paper, plum ink, lilac accents, Cormorant + Jost, A&H monogram, a pair of line birds.
+   Mosque theme: a mihrab (onion) arch, an eight-point star lattice, a line-drawn mosque skyline and the Bismillah. */
+@page{size:154mm 216mm;margin:0}
+:root{
+  --paper:#FBF7F9;
+  --panel:#FFFDFC;
+  --ink:#4A2A5C;
+  --accent:#8E54A8;
+  --lilac:#C9A2D6;
+  --soft:#EFE4F3;
+  --muted:#6B5A73;
+  --f-display:"Cormorant Garamond",Garamond,serif;
+  --f-body:"Jost","Avenir Next",sans-serif;
+  --f-arab:"Amiri",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+.page{position:relative;width:154mm;height:216mm;overflow:hidden;background:var(--paper);color:var(--ink);break-after:page;font-family:var(--f-body)}
+.page svg.art{position:absolute;inset:0;width:100%;height:100%}
+.trim-guide{display:none}
+.page:last-of-type{break-after:auto}
+body.guides .trim-guide{display:block;position:absolute;inset:3mm;border:.2mm dashed #e0447a;z-index:9;pointer-events:none}
+body.guides .trim-guide::after{content:"";position:absolute;inset:5mm;border:.2mm dashed #3aa0e0}
+.content{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+/* ---------- front ---------- */
+.f-content{left:27mm;right:27mm;top:46mm;bottom:63mm;justify-content:center}
+.eyebrow{font-size:7.2pt;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);margin-left:.42em}
+.mono{width:40mm;margin:5mm 0 3.2mm}
+.names{font-family:var(--f-display);font-weight:500;font-size:27pt;line-height:1.05;color:var(--ink)}
+.names em{display:block;font-style:italic;font-weight:400;font-size:17pt;color:var(--accent);margin:1.2mm 0}
+.fdate{margin-top:4.2mm;font-size:9pt;letter-spacing:.42em;color:var(--muted);margin-left:.42em}
+.star{width:4.2mm;height:4.2mm;color:var(--lilac);margin:4.6mm 0 3.6mm}
+.verse{font-family:var(--f-display);font-style:italic;font-size:10.5pt;line-height:1.35;color:var(--ink);max-width:62mm}
+.verse cite{display:block;font-family:var(--f-body);font-style:normal;font-size:6.4pt;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-top:1.6mm}
+
+/* ---------- back ---------- */
+.b-content{left:19mm;right:19mm;top:27mm;bottom:46mm;justify-content:flex-start}
+.bismillah{font-family:var(--f-arab);font-size:17pt;line-height:1.5;color:var(--accent);direction:rtl}
+.salam{margin-top:2.2mm;font-size:7.8pt;line-height:1.55;color:var(--muted)}
+.parents{margin:2.4mm 0;font-family:var(--f-display);font-weight:600;font-size:12.5pt;line-height:1.3;color:var(--ink)}
+.parents em{font-weight:400;font-style:italic;color:var(--accent);font-size:11pt}
+.couple{margin:3mm 0 0;font-family:var(--f-display);font-weight:500;font-size:17pt;line-height:1.15;color:var(--ink)}
+.couple .with{display:block;font-style:italic;font-weight:400;font-size:10pt;color:var(--accent);margin:1mm 0}
+.divider{display:flex;align-items:center;gap:2.4mm;margin:3.6mm 0;color:var(--lilac)}
+.divider i{display:block;width:16mm;height:.25mm;background:linear-gradient(90deg,transparent,var(--lilac))}
+.divider i:last-child{background:linear-gradient(90deg,var(--lilac),transparent)}
+.divider svg{width:3.4mm;height:3.4mm;color:var(--accent)}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 5mm;width:100%;text-align:left}
+.d{display:grid;grid-template-columns:5.2mm 1fr;gap:2mm;align-items:start}
+.d svg{width:5.2mm;height:5.2mm;color:var(--accent);margin-top:.4mm}
+.d small{display:block;font-size:5.8pt;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.d b{display:block;font-family:var(--f-display);font-weight:600;font-size:10.5pt;line-height:1.2;color:var(--ink)}
+.d span{display:block;font-size:7pt;line-height:1.4;color:var(--muted)}
+.d.wide{grid-column:1 / -1}
+.foot{width:100%;margin-top:6mm;padding-top:5mm;border-top:.25mm solid var(--soft);display:grid;grid-template-columns:21mm 1fr;gap:4mm;align-items:center;text-align:left}
+.qr{width:21mm;height:21mm;border:.25mm solid var(--soft);border-radius:1.2mm;padding:.8mm;background:#fff}
+.qr img{width:100%;height:100%;display:block}
+.foot small{display:block;font-size:5.8pt;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.foot b{display:block;font-family:var(--f-display);font-weight:600;font-size:10.5pt;line-height:1.25;color:var(--ink);margin:.6mm 0 .8mm}
+.foot span{display:block;font-size:6.8pt;line-height:1.5;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- ======================= FRONT ======================= -->
+<section class="page" id="front">
+  <svg class="art" id="frontArt" viewBox="0 0 154 216" aria-hidden="true"></svg>
+  <div class="content f-content">
+    <div class="eyebrow">Walimatul Urus</div>
+    <img class="mono" src="../img/monogram.png" alt="">
+    <div class="names">Adibah<em>&amp;</em>Hazman</div>
+    <div class="fdate">27 · 11 · 2027</div>
+    <svg class="star" viewBox="0 0 20 20"><use href="#star8"/></svg>
+    <p class="verse">“Dan Kami telah menciptakan kamu berpasang-pasangan.”<cite>Surah An-Naba’ : 8</cite></p>
+  </div>
+  <div class="trim-guide"></div>
+</section>
+
+<!-- ======================= BACK ======================= -->
+<section class="page" id="back">
+  <svg class="art" id="backArt" viewBox="0 0 154 216" aria-hidden="true"></svg>
+  <div class="content b-content">
+    <p class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <p class="salam">Assalamualaikum Warahmatullahi Wabarakatuh dan Salam Sejahtera.<br>Dengan penuh kesyukuran ke hadrat Ilahi, kami</p>
+    <p class="parents">Rozali Bin Shamsudin <em>&amp;</em> Noor Siah Binti Zabidin</p>
+    <p class="salam" style="margin-top:0">dengan segala hormatnya menjemput<br>Dato’ / Datin / Tuan / Puan / Encik / Cik<br>ke Majlis Walimatul Urus puteri kami</p>
+    <p class="couple">Adibah Binti Rozali<span class="with">dengan pasangannya</span>Hazman Hadi Bin M. Khirol Amin</p>
+    <div class="divider"><i></i><svg viewBox="0 0 20 20"><use href="#star8"/></svg><i></i></div>
+    <div class="details">
+      <div class="d"><svg viewBox="0 0 24 24" class="li"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><small>Tarikh</small><b>Sabtu, 27 November 2027</b><span>28 Jamadilakhir 1449H</span></div></div>
+      <div class="d"><svg viewBox="0 0 24 24" class="li"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><div><small>Masa</small><b>12.00 tgh – 4.00 ptg</b><span>Jamuan &amp; bersanding</span></div></div>
+      <div class="d"><svg viewBox="0 0 24 24" class="li"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><div><small>Tempat</small><b>Astana Fartisha</b><span>Kampung Changkat Larang,<br>31650 Lahat, Perak</span></div></div>
+      <div class="d"><svg viewBox="0 0 24 24" class="li"><path d="M10.6 6.4a1.6 1.6 0 1 1 2.2 1.5c-.4.2-.8.6-.8 1V10"/><path d="M12 10L3.4 16.2c-.7.5-.4 1.4.5 1.4h16.2c.9 0 1.2-.9.5-1.4z"/></svg><div><small>Pakaian</small><b>Pakaian tradisional</b><span>Baju Melayu, baju kurung<br>atau baju batik</span></div></div>
+    </div>
+  <div class="foot">
+    <div class="qr"><img src="qr.svg" alt="Kod QR ke laman jemputan"></div>
+    <div>
+      <small>RSVP · Lokasi · Ucapan</small>
+      <b>Imbas kod QR untuk jemputan digital</b>
+      <span>hzmanhdi.github.io/Hadibah</span>
+      <span>Pertanyaan: Adibah 017-443 4129 · Rozali 017-568 9474</span>
+    </div>
+  </div>
+  </div>
+  <div class="trim-guide"></div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- eight-point star (khatam), the motif of the lattice and dividers -->
+    <symbol id="star8" viewBox="0 0 20 20"><path d="M10 .8l2.7 3.8 4.6-.9-.9 4.6 3.8 2.7-3.8 2.7.9 4.6-4.6-.9L10 19.2l-2.7-3.8-4.6.9.9-4.6L-.2 10l3.8-2.7-.9-4.6 4.6.9z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+<style>.li{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}</style>
+
+<script>
+/* All artwork is drawn here as vector SVG in millimetres (viewBox 0 0 154 216, trim box 3–151 × 3–213). */
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var C = {accent:"#8E54A8", lilac:"#C9A2D6", soft:"#EFE4F3", ink:"#4A2A5C", panel:"#FFFDFC", bud:"#B98BCB", leaf:"#A6B892", leafDark:"#7F9670"};
+  function el(parent, tag, attrs){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  var seed = 271127;
+  function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  /* shared defs: paper grain, soft washes, star lattice */
+  function defs(svg, id){
+    var d = el(svg, "defs", {});
+    var f = el(d, "filter", {id:"grain"+id, x:"0", y:"0", width:"100%", height:"100%"});
+    el(f, "feTurbulence", {type:"fractalNoise", baseFrequency:"1.6", numOctaves:"2", seed:"7", result:"n"});
+    el(f, "feColorMatrix", {type:"matrix", values:"0 0 0 0 0.29  0 0 0 0 0.16  0 0 0 0 0.36  0 0 0 0.05 0"});
+    var w = el(d, "radialGradient", {id:"wash"+id});
+    el(w, "stop", {offset:"0", "stop-color":C.lilac, "stop-opacity":".38"});
+    el(w, "stop", {offset:"1", "stop-color":C.lilac, "stop-opacity":"0"});
+    var sh = el(d, "filter", {id:"lift"+id, x:"-10%", y:"-10%", width:"120%", height:"120%"});
+    el(sh, "feDropShadow", {dx:"0", dy:".6", stdDeviation:"1.4", "flood-color":"#4A2A5C", "flood-opacity":".16"});
+    var p = el(d, "pattern", {id:"lattice"+id, width:"9", height:"9", patternUnits:"userSpaceOnUse"});
+    star(p, 4.5, 4.5, 3.4, {fill:"none", stroke:C.lilac, "stroke-width":".18"});
+    [[0,0],[9,0],[0,9],[9,9]].forEach(function(q){ el(p, "circle", {cx:q[0], cy:q[1], r:".35", fill:C.lilac}); });
+    var fade = el(d, "linearGradient", {id:"fadeDown"+id, x1:"0", y1:"0", x2:"0", y2:"1"});
+    el(fade, "stop", {offset:"0", "stop-color":"#fff", "stop-opacity":"1"});
+    el(fade, "stop", {offset:".55", "stop-color":"#fff", "stop-opacity":"0"});
+    return d;
+  }
+  function star(parent, cx, cy, r, attrs){
+    var pts = [];
+    for(var i = 0; i < 16; i++){ var a = Math.PI/8*i - Math.PI/2, rr = i % 2 ? r*.72 : r; pts.push((cx + Math.cos(a)*rr).toFixed(3) + "," + (cy + Math.sin(a)*rr).toFixed(3)); }
+    var a2 = {points: pts.join(" ")}; for(var k in attrs) a2[k] = attrs[k];
+    return el(parent, "polygon", a2);
+  }
+  function paper(svg, id){
+    el(svg, "rect", {x:0, y:0, width:154, height:216, fill:"#FBF7F9"});
+    [[8,10,46],[150,200,52],[140,24,30],[12,196,34]].forEach(function(b){ el(svg, "circle", {cx:b[0], cy:b[1], r:b[2], fill:"url(#wash"+id+")"}); });
+  }
+  function grain(svg, id){ el(svg, "rect", {x:0, y:0, width:154, height:216, filter:"url(#grain"+id+")", opacity:"1"}); }
+
+  /* mihrab arch: straight sides from the base up to the shoulder, then an onion curve to a pointed apex */
+  function archPath(x, y, w, h, shoulder){
+    var cx = x + w/2, sy = y + shoulder;
+    return "M"+x+","+(y+h)+" L"+x+","+sy+
+      " C"+x+","+(sy - w*.30)+" "+(cx - w*.20)+","+(sy - w*.34)+" "+(cx - w*.06)+","+(y + w*.11)+
+      " C"+(cx - w*.025)+","+(y + w*.06)+" "+cx+","+(y + w*.025)+" "+cx+","+y+
+      " C"+cx+","+(y + w*.025)+" "+(cx + w*.025)+","+(y + w*.06)+" "+(cx + w*.06)+","+(y + w*.11)+
+      " C"+(cx + w*.20)+","+(sy - w*.34)+" "+(x + w)+","+(sy - w*.30)+" "+(x + w)+","+sy+
+      " L"+(x + w)+","+(y + h)+" Z";
+  }
+
+  /* line-drawn mosque skyline: central dome on a drum, two side domes, two minarets */
+  function mosque(g, cx, base, s, stroke, sw){
+    var a = {fill:"none", stroke:stroke, "stroke-width":sw, "stroke-linecap":"round", "stroke-linejoin":"round"};
+    function p(d){ var o = {d:d}; for(var k in a) o[k] = a[k]; return el(g, "path", o); }
+    function X(v){ return (cx + v*s).toFixed(3); } function Y(v){ return (base - v*s).toFixed(3); }
+    p("M"+X(-60)+","+Y(0)+" H"+X(60));                                                          // ground
+    p("M"+X(-24)+","+Y(0)+" V"+Y(16)+" H"+X(24)+" V"+Y(0));                                      // prayer hall
+    p("M"+X(-17)+","+Y(16)+" V"+Y(22)+" H"+X(17)+" V"+Y(16));                                    // drum
+    p("M"+X(-16)+","+Y(22)+" C"+X(-17)+","+Y(36)+" "+X(-6)+","+Y(42)+" "+X(0)+","+Y(48)+" C"+X(6)+","+Y(42)+" "+X(17)+","+Y(36)+" "+X(16)+","+Y(22)); // main dome
+    p("M"+X(0)+","+Y(48)+" V"+Y(54)); el(g, "circle", {cx:X(0), cy:Y(55.2), r:(1.2*s).toFixed(3), fill:"none", stroke:stroke, "stroke-width":sw}); // finial
+    [-1, 1].forEach(function(side){
+      var o = side*34;
+      p("M"+X(o-10)+","+Y(0)+" V"+Y(11)+" H"+X(o+10)+" V"+Y(0));                                 // side wing
+      p("M"+X(o-9)+","+Y(11)+" C"+X(o-9.5)+","+Y(19)+" "+X(o-3)+","+Y(22)+" "+X(o)+","+Y(25)+" C"+X(o+3)+","+Y(22)+" "+X(o+9.5)+","+Y(19)+" "+X(o+9)+","+Y(11)); // side dome
+      p("M"+X(o)+","+Y(25)+" V"+Y(28));
+      var m = side*53;                                                                           // minaret
+      p("M"+X(m-3)+","+Y(0)+" V"+Y(44)+" M"+X(m+3)+","+Y(0)+" V"+Y(44));
+      p("M"+X(m-4.4)+","+Y(30)+" H"+X(m+4.4)+" M"+X(m-4.4)+","+Y(44)+" H"+X(m+4.4));            // balconies
+      p("M"+X(m-3)+","+Y(44)+" V"+Y(50)+" M"+X(m+3)+","+Y(44)+" V"+Y(50));
+      p("M"+X(m-3.4)+","+Y(50)+" C"+X(m-3.4)+","+Y(55)+" "+X(m)+","+Y(57)+" "+X(m)+","+Y(60)+" C"+X(m)+","+Y(57)+" "+X(m+3.4)+","+Y(55)+" "+X(m+3.4)+","+Y(50)+" Z");
+    });
+    [-14, -7, 0, 7, 14].forEach(function(wx){ p("M"+X(wx-2)+","+Y(2)+" V"+Y(8)+" C"+X(wx-2)+","+Y(10.5)+" "+X(wx)+","+Y(11.5)+" "+X(wx)+","+Y(12)+" C"+X(wx)+","+Y(11.5)+" "+X(wx+2)+","+Y(10.5)+" "+X(wx+2)+","+Y(8)+" V"+Y(2)); });
+  }
+
+  /* lilac flower sprig: a curved stem with buds climbing it and a few almond leaves */
+  function sprig(g, x0, y0, len, angle, bend, scale){
+    var a = angle*Math.PI/180, nx = Math.cos(a), ny = Math.sin(a);
+    var x1 = x0 + nx*len, y1 = y0 + ny*len;
+    var cx = x0 + nx*len*.5 - ny*bend, cy = y0 + ny*len*.5 + nx*bend;
+    el(g, "path", {d:"M"+x0+","+y0+" Q"+cx+","+cy+" "+x1+","+y1, fill:"none", stroke:C.leafDark, "stroke-width":(.32*scale).toFixed(3), "stroke-linecap":"round"});
+    function at(t){ var u = 1-t; return [u*u*x0 + 2*u*t*cx + t*t*x1, u*u*y0 + 2*u*t*cy + t*t*y1]; }
+    function tang(t){ return Math.atan2(2*(1-t)*(cy-y0) + 2*t*(y1-cy), 2*(1-t)*(cx-x0) + 2*t*(x1-cx)); }
+    for(var i = 0; i < 3; i++){                                                                   // leaves near the base
+      var t = .12 + i*.13 + rnd()*.04, q = at(t), th = tang(t)*180/Math.PI + (i % 2 ? 48 : -48);
+      var L = (5.2 - i*.8)*scale;
+      el(g, "path", {d:"M0,0 C"+(L*.35)+","+(-L*.22)+" "+(L*.75)+","+(-L*.18)+" "+L+",0 C"+(L*.75)+","+(L*.18)+" "+(L*.35)+","+(L*.22)+" 0,0Z",
+        transform:"translate("+q[0].toFixed(3)+" "+q[1].toFixed(3)+") rotate("+th.toFixed(1)+")", fill:C.leaf, "fill-opacity":".75", stroke:C.leafDark, "stroke-width":(.15*scale).toFixed(3)});
+    }
+    var n = 11;
+    for(var j = 0; j < n; j++){                                                                   // buds, smaller towards the tip
+      var tt = .48 + j/n*.52, p = at(tt), th2 = tang(tt)*180/Math.PI, side = j % 2 ? 1 : -1;
+      var r = (1.25 - j*.07)*scale, off = side*r*.85;
+      var bx = p[0] - Math.sin(th2*Math.PI/180)*off, by = p[1] + Math.cos(th2*Math.PI/180)*off;
+      el(g, "ellipse", {cx:bx.toFixed(3), cy:by.toFixed(3), rx:(r*.62).toFixed(3), ry:r.toFixed(3), transform:"rotate("+(th2+90+side*28).toFixed(1)+" "+bx.toFixed(3)+" "+by.toFixed(3)+")",
+        fill: j < 4 ? C.bud : (j % 3 ? C.lilac : "#D9C2E4"), stroke:C.accent, "stroke-width":(.12*scale).toFixed(3), "fill-opacity":".92"});
+    }
+    el(g, "circle", {cx:x1.toFixed(3), cy:y1.toFixed(3), r:(.45*scale).toFixed(3), fill:C.accent});
+  }
+  function cluster(g, x, y, mirror, scale){
+    var s = mirror ? -1 : 1;
+    [[-100, 34, -6], [-84, 40, 4], [-70, 30, 7], [-112, 24, -3], [-58, 22, 6]].forEach(function(c, i){
+      var ang = mirror ? -180 - c[0] : c[0];
+      sprig(g, x + s*i*.8, y, c[1]*scale, ang, s*c[2]*scale, scale*(1 - i*.06));
+    });
+  }
+  function bird(g, x, y, s, flip){
+    var t = "translate("+x+" "+y+") scale("+(flip ? -s : s)+" "+s+")";
+    var b = el(g, "g", {transform:t});
+    el(b, "path", {d:"M0,0 C-1.6,-2.4 -4,-2.8 -6.4,-1.6", fill:"none", stroke:C.accent, "stroke-width":".42", "stroke-linecap":"round"});
+    el(b, "path", {d:"M0,0 C1.6,-2.4 4,-2.8 6.4,-1.6", fill:"none", stroke:C.accent, "stroke-width":".42", "stroke-linecap":"round"});
+    el(b, "circle", {cx:0, cy:.2, r:".5", fill:C.accent});
+  }
+
+  /* ---------------- FRONT ---------------- */
+  var F = document.getElementById("frontArt"); defs(F, "F"); paper(F, "F");
+  var ax = 23, ay = 24, aw = 108, ah = 170, sh = 60;
+  var panel = archPath(ax, ay, aw, ah, sh);
+  el(F, "path", {d:panel, fill:C.panel, filter:"url(#liftF)"});
+  // star lattice glowing out of the arch top
+  var clip = el(el(F, "defs", {}), "clipPath", {id:"archClip"}); el(clip, "path", {d:panel});
+  var mask = el(el(F, "defs", {}), "mask", {id:"latFade"}); el(mask, "rect", {x:ax, y:ay, width:aw, height:ah*.5, fill:"url(#fadeDownF)"});
+  el(F, "rect", {x:ax, y:ay, width:aw, height:ah, fill:"url(#latticeF)", "clip-path":"url(#archClip)", mask:"url(#latFade)", opacity:".75"});
+  el(F, "path", {d:panel, fill:"none", stroke:C.accent, "stroke-width":".45"});
+  el(F, "path", {d:archPath(ax + 3, ay + 4.6, aw - 6, ah - 7.6, sh - 1.4), fill:"none", stroke:C.lilac, "stroke-width":".28"});
+  // hanging lamp from the apex
+  var lamp = el(F, "g", {});
+  el(lamp, "path", {d:"M77,"+(ay+4.8)+" V"+(ay+10), stroke:C.lilac, "stroke-width":".22", fill:"none"});
+  el(lamp, "path", {d:"M75.2,"+(ay+10)+" H78.8 L79.7,"+(ay+12.6)+" C79.7,"+(ay+14.2)+" 78.2,"+(ay+15)+" 77,"+(ay+15.6)+" C75.8,"+(ay+15)+" 74.3,"+(ay+14.2)+" 74.3,"+(ay+12.6)+" Z", fill:"#F6EEF9", stroke:C.accent, "stroke-width":".24"});
+  el(lamp, "path", {d:"M77,"+(ay+15.6)+" V"+(ay+17), stroke:C.accent, "stroke-width":".24"});
+  // mosque skyline at the foot of the arch
+  var sky = el(F, "g", {opacity:".9"}); mosque(sky, 77, ay + ah - 6, .44, C.lilac, .3);
+  // florals growing round the arch base, and the pair of birds
+  var flo = el(F, "g", {}); cluster(flo, ax + 4, ay + ah + 2, false, 1); cluster(flo, ax + aw - 4, ay + ah + 2, true, 1);
+  sprig(flo, ax - 2, ay + ah - 18, 30, -112, -5, .8); sprig(flo, ax + aw + 2, ay + ah - 18, 30, -68, 5, .8);
+  var birds = el(F, "g", {}); bird(birds, 124, 30, 1.25, false); bird(birds, 133, 35.5, 1, false);
+  grain(F, "F");
+
+  /* ---------------- BACK ---------------- */
+  var B = document.getElementById("backArt"); defs(B, "B"); paper(B, "B");
+  var bx = 12, by = 10, bw = 130, bh = 196, bsh = 52;
+  var frame = archPath(bx, by, bw, bh, bsh);
+  el(B, "path", {d:frame, fill:C.panel, filter:"url(#liftB)"});
+  var clipB = el(el(B, "defs", {}), "clipPath", {id:"archClipB"}); el(clipB, "path", {d:frame});
+  var maskB = el(el(B, "defs", {}), "mask", {id:"latFadeB"}); el(maskB, "rect", {x:bx, y:by, width:bw, height:bh*.3, fill:"url(#fadeDownB)"});
+  el(B, "rect", {x:bx, y:by, width:bw, height:bh, fill:"url(#latticeB)", "clip-path":"url(#archClipB)", mask:"url(#latFadeB)", opacity:".6"});
+  el(B, "path", {d:frame, fill:"none", stroke:C.accent, "stroke-width":".45"});
+  el(B, "path", {d:archPath(bx + 3, by + 4.4, bw - 6, bh - 7.4, bsh - 1.4), fill:"none", stroke:C.lilac, "stroke-width":".28"});
+  var skyB = el(B, "g", {opacity:".85"}); mosque(skyB, 77, by + bh - 6, .42, C.lilac, .28);
+  var floB = el(B, "g", {}); cluster(floB, bx + 3, by + bh + 3, false, .62); cluster(floB, bx + bw - 3, by + bh + 3, true, .62);
+  grain(B, "B");
+})();
+</script>
+</body>
+</html>
