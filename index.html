@@ -202,6 +202,10 @@ section.play #rsvpBtn::after{animation:shine 1.1s var(--ease-io) .8s both}
 .when{display:grid;gap:2px}
 .when b{font-family:var(--f-display);font-weight:600;font-size:22px;font-variant-numeric:lining-nums}
 .when small{font-size:14px;color:var(--muted)}
+.dress{display:grid;justify-items:center;gap:2px}
+.dress svg{width:30px;height:30px;color:var(--accent);margin-bottom:4px;overflow:visible}
+.dress small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.dress b{font-family:var(--f-display);font-weight:500;font-size:21px;line-height:1.35;text-wrap:balance}
 
 /* ---------- countdown ---------- */
 .count{display:grid;grid-template-columns:repeat(4,1fr);margin:0 auto 26px;max-width:360px}
@@ -461,6 +465,12 @@ form .btn{justify-self:stretch}
         <small>28 Jamadilakhir 1449H</small>
         <b>12.00 tengah hari – 4.00 petang</b>
       </div>
+      <hr class="hair">
+      <div class="dress">
+        <svg viewBox="0 0 32 32" class="li" aria-hidden="true"><g class="mv-sway"><path d="M14 8.5a2 2 0 1 1 2.8 1.8c-.5.2-.8.7-.8 1.2V13"/><path d="M16 13L4.5 21.2c-.9.6-.5 1.8.6 1.8h21.8c1.1 0 1.5-1.2.6-1.8z"/></g></svg>
+        <small>Pakaian tetamu</small>
+        <b>Baju Melayu · baju kurung · baju batik</b>
+      </div>
     </div>
   </section>
 
@@ -505,7 +515,7 @@ form .btn{justify-self:stretch}
     <div class="col reveal">
       <div class="divi" aria-hidden="true"><i></i><svg viewBox="0 0 32 32" class="li"><ellipse class="mv-ripple" cx="16" cy="28" rx="8" ry="2.5"/><g class="mv-bob"><path d="M16 26s-8-7-8-13.5a8 8 0 0 1 16 0C24 19 16 26 16 26z"/><circle cx="16" cy="12.5" r="3"/></g></svg><i></i></div>
       <h2>Astana Fartisha</h2>
-      <p class="lead">Jalan Simpang Pulai–Lahat,<br>Kampung Changkat Larang,<br>31650 Lahat, Perak</p>
+      <p class="lead">Kampung Changkat Larang,<br>31650 Lahat, Perak</p>
       <p class="plus">Plus Code: G39J+G9 Lahat</p>
       <div class="row">
         <a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?ll=4.518813%2C101.080938&amp;navigate=yes"><svg viewBox="0 0 24 24" class="li" aria-hidden="true"><path d="M4 15a8 8 0 1 1 15 0c0 2-2 4-6 4H9c-3 0-5-2-5-4z"/><circle cx="9" cy="11" r=".8" fill="currentColor"/><circle cx="14" cy="11" r=".8" fill="currentColor"/><circle cx="8" cy="20" r="1.5"/><circle cx="16" cy="20" r="1.5"/></svg>Buka di Waze</a>
