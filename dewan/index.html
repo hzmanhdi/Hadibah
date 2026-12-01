@@ -271,12 +271,12 @@ const HX = 12, HZ = 20, EAVE = 4.6, RIDGE = 7.6;
 const STAGE_Z = -15.2, STAGE_H = 0.9, STEP_Z = -13.85, STAGE_X = 8;
 const AISLE_HALF = 1.3, TABLE_R = 1.45;
 const tentY = x => EAVE + (RIDGE - EAVE) * (1 - Math.min(1, Math.abs(x) / HX));
-const sag = z => { const t = (((z + HZ) % 5) + 5) % 5 / 5; return 0.32 * Math.sin(Math.PI * t); };
+const sag = z => { const t = (((z + HZ) % 5) + 5) % 5 / 5; return 0.42 * Math.sin(Math.PI * t); };
 const ceilAt = (x, z) => tentY(x) - sag(z);
 const KEY = 'dewan3d.v1';
 
 const PRESETS = {
-  astana:  {n:'Hijau Merah Astana', d:'Rupa dewan sekarang', c:{carpet:'#c41e2a',cloth:'#ffffff',sash:'#f3d9de',chair:'#ffffff',flowerA:'#e85a8a',flowerB:'#ffffff',leaf:'#3e8e3a',drape:'#f6e8ec',wall:'#f3efe8',floor:'#38a33e',accent:'#e3c27a'}},
+  astana:  {n:'Asal Astana Fartisha', d:'Putih, perak & permaidani merah', c:{carpet:'#c8202c',cloth:'#f7f4ee',sash:'#e6d8c0',chair:'#ffffff',flowerA:'#ffffff',flowerB:'#a8c0e6',leaf:'#f1ece3',drape:'#e9e8e6',wall:'#f4f2ee',floor:'#3f8f3a',accent:'#d4b06a'}},
   lavender:{n:'Ungu Lavender Adibah', d:'Padan dengan kad jemputan', c:{carpet:'#6b3a86',cloth:'#f7f2fa',sash:'#8e54a8',chair:'#ffffff',flowerA:'#b48cd0',flowerB:'#ffffff',leaf:'#6f8f62',drape:'#f3ecf7',wall:'#f4eef6',floor:'#4e8c46',accent:'#c9a24a'}},
   sage:    {n:'Hijau Sage Damai', d:'Lembut & semula jadi', c:{carpet:'#8a9a7b',cloth:'#f5f3ec',sash:'#9caf88',chair:'#f5f1e6',flowerA:'#ffffff',flowerB:'#c9d6b8',leaf:'#6e8b5e',drape:'#f7f5ee',wall:'#f5f2ea',floor:'#5e8f50',accent:'#e8d8b0'}},
   mawar:   {n:'Mawar Pudar & Merah Hati', d:'Romantik & hangat', c:{carpet:'#6d1a2a',cloth:'#f7ecea',sash:'#c98a8e',chair:'#ffffff',flowerA:'#d4a5a5',flowerB:'#7b1e34',leaf:'#5f7a57',drape:'#f6e6e4',wall:'#f7edeb',floor:'#5e8550',accent:'#e6b9a6'}},
@@ -293,14 +293,15 @@ const HIAS = [
   {id:'centre', t:'Hiasan tengah meja', st:{k:'centre', o:[['tinggi','Bunga tinggi'],['rendah','Bunga rendah'],['lilin','Lilin'],['tiada','Tiada']]}},
   {id:'flowerA', t:'Bunga utama', role:'flowerA'},
   {id:'flowerB', t:'Bunga kedua', role:'flowerB'},
-  {id:'pelamin', t:'Pelamin', role:'leaf', sub:'warna latar', st:{k:'backdrop', o:[['hijau','Kehijauan & gerbang'],['langsir','Langsir & bulatan bunga'],['gerbang','Gerbang Islamik']]}},
+  {id:'pelamin', t:'Pelamin', role:'leaf', sub:'warna latar', st:{k:'backdrop', o:[['astana','Gerbang putih (asal)'],['hijau','Kehijauan & gerbang'],['langsir','Langsir & bulatan bunga'],['gerbang','Gerbang Islamik']]}},
   {id:'aisle', t:'Hiasan lorong', st:{k:'aisle', o:[['bunga','Pasu bunga & tulle'],['tanglung','Tanglung lantai'],['kristal','Tiang kristal']]}},
-  {id:'ceiling', t:'Siling & lampu', role:'drape', sub:'warna kain siling', st:{k:'lights', o:[['chandelier','Candelier'],['fairy','Lampu fairy'],['tanglung','Tanglung'],['semua','Candelier + fairy']]}},
+  {id:'pintu', t:'Bunga gantung (pintu masuk & buffet)', st:{k:'entrance', o:[['wisteria','Ada'],['tiada','Tiada']]}},
+  {id:'ceiling', t:'Siling & lampu', role:'drape', sub:'warna kain siling', st:{k:'lights', o:[['chandelier','Candelier emas'],['kristal','Candelier kristal'],['fairy','Lampu fairy'],['tanglung','Tanglung'],['semua','Candelier + fairy']]}},
   {id:'wall', t:'Dinding langsir', role:'wall'},
   {id:'floor', t:'Lantai', role:'floor', pal:FLOOR_PAL},
   {id:'accent', t:'Aksen emas / cahaya', role:'accent', pal:['#e3c27a','#d4af37','#c9a24a','#f3e0b5','#e6b9a6','#c0c0c0','#ffffff','#b48cd0']},
 ];
-const ROLE_SEC = {carpet:'carpet',drape:'ceiling',lights:'ceiling',wall:'wall',floor:'floor',leaf:'pelamin',stage:'pelamin',aisle:'aisle',arch:'flowerA'};
+const ROLE_SEC = {carpet:'carpet',drape:'ceiling',lights:'ceiling',wall:'wall',floor:'floor',leaf:'pelamin',stage:'pelamin',aisle:'aisle',arch:'flowerA',entrance:'pintu'};
 
 const CAT = [
   {t:'photobooth',n:'Photobooth',e:'📸',w:3,d:2.5,h:2.6,k:'photo'},
@@ -346,7 +347,7 @@ const VIEWS = {
   pengantin:{n:'Pandangan pengantin', p:[0,2.2,-17.1], l:[0,1.3,6]},
   buffet:   {n:'Buffet', p:[-7.4,1.6,17.6], l:[-10.6,.9,11]},
 };
-const OVERVIEW = {p:new THREE.Vector3(2.2,4.6,18.8), t:new THREE.Vector3(0,1.2,-6)};
+const OVERVIEW = {p:new THREE.Vector3(0,4.2,10.2), t:new THREE.Vector3(0,1.1,-8)};
 
 /* ================= state ================= */
 function defaultTables(){
@@ -359,8 +360,8 @@ function defaultTables(){
   return out;
 }
 function defaultState(){
-  return {v:1, preset:'astana', theme:{...PRESETS.astana.c},
-    style:{centre:'tinggi', sash:1, backdrop:'hijau', aisle:'bunga', lights:'chandelier'},
+  return {v:2, preset:'astana', theme:{...PRESETS.astana.c},
+    style:{centre:'rendah', sash:1, backdrop:'astana', aisle:'bunga', lights:'chandelier', entrance:'wisteria'},
     groups: DEFAULT_GROUPS.map(g => ({...g})), tables: defaultTables(),
     items:[{id:'i1',t:'buffet',x:-10.6,z:13,rot:Math.PI/2},{id:'i2',t:'cenderahati',x:-5.2,z:18.7,rot:0}],
     labels:true, seq:3};
@@ -375,6 +376,7 @@ function sanitize(s){
   o.tables = Array.isArray(s.tables) ? s.tables.filter(t => t && t.id && isFinite(t.x) && isFinite(t.z)).map(t => ({cap:10, names:[], group:null, ...t, names:Array.isArray(t.names)?t.names.map(String):[]})) : d.tables;
   o.items = Array.isArray(s.items) ? s.items.filter(i => i && CATM[i.t] && isFinite(i.x)) : d.items;
   o.seq = Math.max(o.seq|0, o.items.length + o.tables.length + 1);
+  if ((s.v || 1) < 2) { o.style = {...d.style}; if (!s.preset || s.preset === 'astana') { o.theme = {...d.theme}; o.preset = 'astana'; } o.v = 2; }
   return o;
 }
 let S;
@@ -534,6 +536,16 @@ const M = {
   skin: std({color:'#c99a77'}),
   baju: std({color:'#3b5b8c'}),
   people2: std({color:'#d4af37', roughness:.4, metalness:.4}),
+  green: std({color:'#4d7a3c', roughness:.85, flatShading:true}),
+  pink: std({color:'#f2b8c6', roughness:.8, flatShading:true}),
+  fur: std({color:'#f7f6f4', roughness:1, flatShading:true}),
+  sofa: std({color:'#e9dcc5', roughness:.85}),
+  tuft: std({color:'#cdb995', roughness:.9}),
+  panel: std({color:'#dfe6ee', roughness:.25, metalness:.15}),
+  lace: std({color:'#e7d8b4', roughness:.55, metalness:.15}),
+  steel: std({color:'#d6d6d6', roughness:.22, metalness:.9}),
+  plate: std({color:'#e4e9f2', roughness:.35}),
+  cooler: std({color:'#f1f1ee', roughness:.6}),
 };
 const matCache = new Map();
 const matFor = hex => { if (!matCache.has(hex)) matCache.set(hex, std({color:hex, roughness:.6})); return matCache.get(hex); };
@@ -593,7 +605,7 @@ function buildHall(){
     const x = p.getX(i), z = p.getZ(i), ph = z * Math.PI * 2 / .34;
     const sg = sag(z);
     p.setY(i, tentY(x) - sg + Math.sin(ph) * .045);
-    const s = (.8 + .2 * Math.cos(ph)) * (.92 + .08 * (sg / .32));
+    const s = (.8 + .2 * Math.cos(ph)) * (.9 + .1 * (sg / .42));
     col[i*3] = col[i*3+1] = col[i*3+2] = s;
   }
   cg.setAttribute('color', new THREE.BufferAttribute(col, 3)); cg.computeVertexNormals();
@@ -617,6 +629,11 @@ function buildHall(){
   // poles & valance
   for (let z = -HZ; z <= HZ; z += 5) for (const x of [-HX+.08, HX-.08]) b.add(M.white, T(G.cyl, x, EAVE/2, z, 0,0,0, .08, EAVE, .08));
   for (const x of [-HX+.05, HX-.05]) b.add(M.white, T(G.box, x, EAVE-.15, 0, 0,0,0, .06, .3, HZ*2));
+  // air coolers along the walls
+  for (const z of [-13, -3, 7]) for (const sx of [-1, 1]) {
+    b.add(M.cooler, T(G.box, sx*(HX - .35), .65, z, 0,0,0, .55, 1.3, .8));
+    b.add(M.dark, T(G.box, sx*(HX - .63), .8, z, 0,0,0, .01, .7, .62));
+  }
   // stage
   b.add(M.cloth, T(G.box, 0, STAGE_H/2, (STAGE_Z - HZ)/2, 0,0,0, STAGE_X*2, STAGE_H, STAGE_Z + HZ), 'stage');
   b.add(M.stage, T(G.box, 0, STAGE_H + .01, (STAGE_Z - HZ)/2, 0,0,0, STAGE_X*2 - .02, .02, STAGE_Z + HZ - .02), 'stage');
@@ -641,7 +658,7 @@ function buildHall(){
   for (let a = 0; a <= Math.PI; a += .06) path.push([Math.cos(a)*1.9, 2.2 + Math.sin(a)*1.9]);
   for (const [x, y] of path) {
     for (let i = 0; i < 3; i++) ab.add(r() < .7 ? M.flowerB : M.flowerA, T(G.ico, x + (r()-.5)*.36, y + (r()-.5)*.3, az + (r()-.5)*.4, r()*6, r()*6, r()*6, .09 + r()*.06), 'arch');
-    if (r() < .6) ab.add(M.leaf2, T(G.ico, x + (r()-.5)*.45, y + (r()-.5)*.3, az + (r()-.5)*.45, r()*6,r()*6,r()*6, .1,.05,.08), 'arch');
+    if (r() < .6) ab.add(M.green, T(G.ico, x + (r()-.5)*.45, y + (r()-.5)*.3, az + (r()-.5)*.45, r()*6,r()*6,r()*6, .1,.05,.08), 'arch');
   }
   for (const x of [-1.9, 1.9]) ab.add(M.white, T(G.cyl, x, .2, az, 0,0,0, .3, .4, .3));
   b.flush(hall);
@@ -704,18 +721,18 @@ function centreGeoms(style){
     b.add(M.accent, T(G.cyl, 0, 1.36, 0, 0,0,0, .1, .03, .1));
     ball(b, M.flowerA, r, 0, 1.53, 0, .2, 26, .06, .085);
     ball(b, M.flowerB, r, 0, 1.53, 0, .21, 12, .05, .07);
-    ball(b, M.leaf2, r, 0, 1.48, 0, .24, 12, .05, .07, .5);
+    ball(b, M.green, r, 0, 1.48, 0, .24, 12, .05, .07, .5);
     for (let i = 0; i < 7; i++) { const a = i/7*Math.PI*2; b.add(M.flowerB, T(G.ico, Math.cos(a)*.15, 1.3, Math.sin(a)*.15, 0,0,0, .035)); }
   } else if (style === 'rendah') {
     ball(b, M.flowerA, r, 0, .84, 0, .14, 18, .045, .062, 1, true);
     ball(b, M.flowerB, r, 0, .84, 0, .15, 8, .04, .055, 1, true);
-    for (let i = 0; i < 12; i++) { const a = i/12*Math.PI*2; b.add(M.leaf2, T(G.ico, Math.cos(a)*.2, .79, Math.sin(a)*.2, 0, a, 0, .07, .02, .035)); }
+    for (let i = 0; i < 12; i++) { const a = i/12*Math.PI*2; b.add(M.green, T(G.ico, Math.cos(a)*.2, .79, Math.sin(a)*.2, 0, a, 0, .07, .02, .035)); }
   } else if (style === 'lilin') {
     for (const [x, z, h] of [[0,0,.3],[.11,.07,.21],[-.09,.08,.16]]) {
       b.add(M.candle, T(G.cyl, x, .76 + h/2, z, 0,0,0, .035, h, .035));
       b.add(M.glass, T(G.cylO, x, .76 + h/2 + .03, z, 0,0,0, .065, h + .08, .065));
     }
-    for (let i = 0; i < 12; i++) { const a = i/12*Math.PI*2; b.add(i % 3 ? M.flowerA : M.flowerB, T(G.ico, Math.cos(a)*.24, .79, Math.sin(a)*.24, r()*6, r()*6, r()*6, .04)); b.add(M.leaf2, T(G.ico, Math.cos(a+.25)*.27, .775, Math.sin(a+.25)*.27, 0, a, 0, .06, .015, .03)); }
+    for (let i = 0; i < 12; i++) { const a = i/12*Math.PI*2; b.add(i % 3 ? M.flowerA : M.flowerB, T(G.ico, Math.cos(a)*.24, .79, Math.sin(a)*.24, r()*6, r()*6, r()*6, .04)); b.add(M.green, T(G.ico, Math.cos(a+.25)*.27, .775, Math.sin(a+.25)*.27, 0, a, 0, .06, .015, .03)); }
   }
   const out = [];
   for (const {mat, list} of b.m.values()) out.push([merge(list), mat]);
@@ -805,6 +822,31 @@ function buildPelamin(){
       ball(b, M.flowerA, r, cx, top + h + R, BZ + .35, .35, 26, .08, .12);
       ball(b, M.flowerB, r, cx, top + h + R, BZ + .35, .36, 14, .07, .1);
     }
+  } else if (st === 'astana') {
+    const d = new THREE.Mesh(pleatPlane(16, 4.7, 200, .34, .05, .08), M.leafVC); d.position.set(0, top + 2.35, BZ - .1); d.userData.role = 'leaf'; pelaminGroup.add(d);
+    const mix = (x, y, z, rad, k = 1) => {
+      ball(b, M.flowerA, r, x, y, z, rad, 16*k|0, .07, .11); ball(b, M.flowerB, r, x, y, z, rad*1.05, 8*k|0, .07, .1);
+      ball(b, M.pink, r, x, y, z, rad*1.05, 6*k|0, .06, .09); ball(b, M.green, r, x, y - rad*.2, z, rad*1.2, 10*k|0, .07, .1, .7);
+    };
+    const archS = (w, h) => { const sh = new THREE.Shape(); sh.moveTo(-w/2, 0); sh.lineTo(-w/2, h); sh.absarc(0, h, w/2, Math.PI, 0, true); sh.lineTo(w/2, 0); sh.closePath(); return sh; };
+    for (const [cx, w, h] of [[0, 3.2, 2.2], [-3.4, 2, 1.9], [3.4, 2, 1.9], [-6.1, 1.6, 1.6], [6.1, 1.6, 1.6]]) {
+      const o = archS(w + .3, h); o.holes.push(archS(w, h));
+      b.add(M.white, T(new THREE.ExtrudeGeometry(o, {depth:.14, bevelEnabled:false, curveSegments:16}), cx, top, BZ + .02));
+      b.add(M.panel, T(new THREE.ShapeGeometry(archS(w, h), 16), cx, top, BZ + .03));
+      for (const mx of [-w/4, 0, w/4]) { const hh = h + Math.sqrt((w/2)**2 - mx*mx); b.add(M.white, T(G.box, cx + mx, top + hh/2, BZ + .1, 0,0,0, .04, hh, .04)); }
+      b.add(M.white, T(G.box, cx, top + h, BZ + .1, 0,0,0, w, .04, .04));
+      for (const sx of [-1, 1]) mix(cx + sx*w/2, top + .4, BZ + .4, .42, w > 2.5 ? 1.4 : 1);
+      mix(cx - w*.28, top + h + w*.36, BZ + .3, .26, .7);
+    }
+    for (let a = 0; a < Math.PI*2; a += .1) { const x = Math.cos(a)*.85, y = top + 4.05 + Math.sin(a)*.85;
+      b.add(M.green, T(G.ico, x + (r()-.5)*.16, y + (r()-.5)*.16, BZ + .7, r()*6, r()*6, r()*6, .13, .06, .1));
+      if (r() < .4) b.add(r() < .6 ? M.flowerA : M.flowerB, T(G.ico, x, y, BZ + .8, r()*6, r()*6, r()*6, .08)); }
+    for (let i = 0; i < 26; i++) { const x = -.6 + r()*1.2; for (let k = 0; k < 5; k++) b.add(M.green, T(G.ico, x, top + 3.3 - k*.14 - r()*.3, BZ + .75, r()*6, r()*6, r()*6, .05, .07, .03)); }
+    for (let k = 0; k < 3; k++) { const ty = .3*(k + 1), zf = STEP_Z - .45*k;
+      for (let i = 0; i < 70; i++) { const x = (r() - .5)*3.9;
+        b.add(M.fur, T(G.ico, x, ty + .02, zf - .05 - r()*.38, 0, r()*6, 0, .17, .05, .15), 'stage');
+        b.add(M.fur, T(G.ico, x, ty - .15 + (r() - .5)*.2, zf + .03, 0, r()*6, 0, .15, .12, .05), 'stage'); } }
+    for (const sx of [-1, 1]) { mix(sx*2.45, .55, STEP_Z - .5, .6, 2); mix(sx*2.3, top + .3, STAGE_Z + .35, .35, 1); }
   } else if (st === 'langsir') {
     const dg = pleatPlane(14.4, 4.3, 180, .38, .06, .1);
     const d = new THREE.Mesh(dg, M.leafVC); d.position.set(0, top + 2.15, BZ); d.userData.role = 'leaf'; pelaminGroup.add(d);
@@ -820,7 +862,7 @@ function buildPelamin(){
     for (let a = 0; a < Math.PI*2; a += .07) {
       const x = Math.cos(a)*1.55, y = top + 2.45 + Math.sin(a)*1.55;
       for (let k = 0; k < 2; k++) b.add(r() < .55 ? M.flowerA : M.flowerB, T(G.ico, x + (r()-.5)*.22, y + (r()-.5)*.22, BZ + .3 + r()*.15, r()*6, r()*6, r()*6, .08 + r()*.05));
-      if (r() < .5) b.add(M.leaf2, T(G.ico, x*1.08, y, BZ + .25, r()*6, r()*6, r()*6, .1, .05, .08));
+      if (r() < .5) b.add(M.green, T(G.ico, x*1.08, y, BZ + .25, r()*6, r()*6, r()*6, .1, .05, .08));
     }
   } else {
     b.add(M.leaf, T(G.box, 0, top + 2.15, BZ - .15, 0,0,0, 14.4, 4.3, .2));
@@ -844,18 +886,27 @@ function buildPelamin(){
   }
   // bench
   const rb = (w, h, d) => new RoundedBoxGeometry(w, h, d, 2, .06);
+  if (st === 'astana') {
+    b.add(M.sofa, T(rb(2.7, .45, .9), 0, top + .3, -17.55));
+    b.add(M.sofa, T(rb(2.7, 1.15, .24), 0, top + .82, -17.98, -.06, 0, 0));
+    for (const sx of [-1, 1]) b.add(M.sofa, T(G.cyl, sx*1.38, top + .62, -17.55, Math.PI/2, 0, 0, .16, .9, .16));
+    for (const sx of [-1, 1]) b.add(M.sofa, T(rb(.24, .55, .9), sx*1.38, top + .32, -17.55));
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) b.add(M.tuft, T(G.sph, -1.12 + i*.28 + (j % 2)*.14, top + .72 + j*.25, -17.84 + j*.015, 0,0,0, .025));
+    b.add(M.accent, T(G.box, 0, top + .08, -17.15, 0,0,0, 2.7, .04, .04));
+  } else {
   b.add(M.white, T(rb(2.7, .42, .85), 0, top + .3, -17.55));
   b.add(M.white, T(rb(2.7, 1.05, .2), 0, top + .75, -17.95, -.08, 0, 0));
   for (const sx of [-1, 1]) b.add(M.white, T(rb(.22, .62, .85), sx*1.36, top + .4, -17.55));
   for (const sx of [-1, 1]) b.add(M.sash, T(rb(.5, .45, .14), sx*.7, top + .72, -17.75, -.15, 0, 0));
   b.add(M.accent, T(G.box, 0, top + 1.3, -17.98, 0,0,0, 2.7, .06, .05));
+  }
   // white draped columns + urns
   for (const sx of [-1, 1]) {
     b.add(M.cloth, T(G.cyl, sx*7.6, top + 2, -18.8, 0,0,0, .32, 4, .32));
     b.add(M.accent, T(G.cyl, sx*7.6, top + 4.02, -18.8, 0,0,0, .36, .06, .36));
     ball(b, M.flowerA, r, sx*7.6, top + 4.2, -18.8, .4, 24, .08, .12);
     ball(b, M.flowerB, r, sx*7.6, top + 4.2, -18.8, .42, 12, .07, .1);
-    ball(b, M.leaf2, r, sx*7.6, top + 4.1, -18.8, .48, 12, .08, .1, .6);
+    ball(b, M.green, r, sx*7.6, top + 4.1, -18.8, .48, 12, .08, .1, .6);
     b.add(M.accent, T(G.cyl, sx*2.3, top + .35, -16.6, 0,0,0, .22, .7, .22));
     ball(b, M.flowerA, r, sx*2.3, top + .95, -16.6, .38, 22, .08, .12);
     ball(b, M.flowerB, r, sx*2.3, top + .95, -16.6, .4, 12, .07, .1);
@@ -865,10 +916,10 @@ function buildPelamin(){
     if (Math.abs(x) < 2.3) continue;
     ball(b, M.flowerA, r, x, top + .12, STAGE_Z + .25, .2, 8, .06, .09, 1, true);
     ball(b, M.flowerB, r, x, top + .12, STAGE_Z + .25, .22, 5, .05, .08, 1, true);
-    ball(b, M.leaf2, r, x, top + .05, STAGE_Z + .25, .26, 6, .06, .08, .5, true);
+    ball(b, M.green, r, x, top + .05, STAGE_Z + .25, .26, 6, .06, .08, .5, true);
   }
   for (const sx of [-1, 1]) {
-    ball(b, M.leaf2, r, sx*2.6, .35, STEP_Z - .4, .6, 26, .1, .14, .8, true);
+    ball(b, M.green, r, sx*2.6, .35, STEP_Z - .4, .6, 26, .1, .14, .8, true);
     ball(b, M.flowerA, r, sx*2.6, .45, STEP_Z - .4, .55, 30, .08, .12, .9, true);
     ball(b, M.flowerB, r, sx*2.6, .45, STEP_Z - .4, .58, 18, .07, .11, .9, true);
   }
@@ -889,15 +940,13 @@ function buildAisle(){
         b.add(M.accent, T(G.cyl, sx, .02, z, 0,0,0, .18, .04, .18));
         b.add(M.accent, T(G.cylO, sx, .55, z, 0,0,0, .025, 1.05, .025));
         b.add(M.accent, T(G.cyl, sx, 1.08, z, 0,0,0, .12, .03, .12));
-        b.add(M.tulle, T(new THREE.CylinderGeometry(.06, .24, .95, 10, 1, true), sx, .55, z));
-        ball(b, M.flowerA, r, sx, 1.22, z, .2, 18, .06, .085);
-        ball(b, M.flowerB, r, sx, 1.22, z, .21, 9, .05, .075);
-        ball(b, M.leaf2, r, sx, 1.15, z, .25, 8, .05, .07, .5);
-        const z1 = AISLE_Z[i + 1];
-        if (z1 !== undefined) {
-          const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(sx, 1.08, z), new THREE.Vector3(sx, .45, (z + z1)/2), new THREE.Vector3(sx, 1.08, z1));
-          b.add(M.tulle, T(new THREE.TubeGeometry(c, 18, .07, 5), 0,0,0));
-        }
+        b.add(M.tulle, T(new THREE.CylinderGeometry(.08, .34, 1.12, 12, 1, true), sx, .56, z));
+        b.add(M.tulle, T(new THREE.CylinderGeometry(.06, .2, .9, 10, 1, true), sx + (sx < 0 ? .12 : -.12), .5, z + .08, 0, 0, sx < 0 ? -.12 : .12));
+        b.add(M.sash, T(G.ico, sx, 1.02, z + .12, 0,0,0, .12, .07, .05));
+        ball(b, M.flowerA, r, sx, 1.24, z, .2, 20, .06, .085);
+        ball(b, M.green, r, sx, 1.18, z, .26, 10, .05, .07, .6);
+        for (let k = 0; k < 6; k++) b.add(M.flowerA, T(G.ico, sx + (r()-.5)*.1, 1.45 + k*.07, z + (r()-.5)*.1, 0,0,0, .04));
+        ball(b, M.flowerB, r, sx, 1.22, z, .21, 4, .05, .07);
       } else if (st === 'tanglung') {
         for (const [x, y, w, h, d] of [[0,.02,.34,.04,.34],[0,.66,.36,.04,.36]]) b.add(M.accent, T(G.box, sx + x, y, z, 0,0,0, w, h, d));
         for (const [ox, oz] of [[-.16,-.16],[.16,-.16],[-.16,.16],[.16,.16]]) b.add(M.accent, T(G.box, sx + ox, .34, z + oz, 0,0,0, .03, .64, .03));
@@ -905,7 +954,7 @@ function buildAisle(){
         b.add(M.glass, T(G.box, sx, .34, z, 0,0,0, .3, .62, .3));
         b.add(M.accent, T(G.cone, sx, .8, z, 0,0,0, .2, .24, .2));
         ball(b, M.flowerA, r, sx + (sx < 0 ? .3 : -.3), .1, z, .16, 7, .05, .07, 1, true);
-        ball(b, M.leaf2, r, sx + (sx < 0 ? .3 : -.3), .05, z, .2, 6, .05, .07, .5, true);
+        ball(b, M.green, r, sx + (sx < 0 ? .3 : -.3), .05, z, .2, 6, .05, .07, .5, true);
       } else {
         b.add(M.crystal, T(G.cyl, sx, .03, z, 0,0,0, .2, .06, .2));
         b.add(M.crystal, T(new THREE.CylinderGeometry(.05, .07, 1.5, 8), sx, .78, z));
@@ -917,6 +966,39 @@ function buildAisle(){
     });
   }
   b.flush(aisleGroup); req();
+}
+
+/* ================= entrance: hanging flowers ================= */
+let entranceGroup = null;
+const strandGeo = (() => {
+  const r = rng(13), f = [], l = [];
+  for (let k = 0; k < 11; k++) f.push(T(G.oct, (r()-.5)*.04, -k*.11 - .08, (r()-.5)*.04, r(), r()*3, r(), .042*(1 - k/15), .05*(1 - k/16), .042*(1 - k/15)));
+  for (let k = 0; k < 2; k++) l.push(T(G.oct, (r()-.5)*.12, -k*.12, (r()-.5)*.12, 0, r()*3, 0, .09, .03, .05));
+  return {f: merge(f), l: merge(l)};
+})();
+function buildEntrance(){
+  disposeGroup(entranceGroup); entranceGroup = new THREE.Group(); scene.add(entranceGroup);
+  if (S.style.entrance !== 'wisteria') { req(); return; }
+  const r = rng(17), pos = [];
+  for (let x = -HX + .4; x <= HX - .4; x += .45) for (let z = 8.8; z <= HZ - .4; z += .45) { if (Math.abs(x) < 1.9) continue; pos.push([x + (r()-.5)*.2, z + (r()-.5)*.2, .8 + r()*.5]); }
+  const f = new THREE.InstancedMesh(strandGeo.f, M.flowerA, pos.length), l = new THREE.InstancedMesh(strandGeo.l, M.green, pos.length);
+  pos.forEach(([x, z, s], i) => { _m.compose(_v.set(x, 3.75, z), _q.setFromEuler(_e.set(0, r()*6, 0)), _s.set(1, s, 1)); f.setMatrixAt(i, _m); l.setMatrixAt(i, _m); });
+  [f, l].forEach(m => { m.userData.keepGeo = true; m.computeBoundingSphere(); entranceGroup.add(m); });
+  const b = new Batch('entrance');
+  for (let x = -HX + .4; x <= HX; x += 2) b.add(M.white, T(G.box, x, 3.78, (8.8 + HZ)/2, 0,0,0, .05, .05, HZ - 8.8));
+  b.add(M.white, T(G.box, 0, 3.78, 8.8, 0,0,0, HX*2, .05, .05));
+  for (let a = 0; a < Math.PI*2; a += .09) { const x = Math.cos(a)*1.1, z = 14 + Math.sin(a)*1.1;
+    b.add(M.green, T(G.ico, x + (r()-.5)*.2, 3.55 + (r()-.5)*.12, z + (r()-.5)*.2, r()*6, r()*6, r()*6, .14, .06, .1));
+    if (r() < .35) b.add(M.flowerA, T(G.ico, x, 3.5, z, 0,0,0, .08)); }
+  for (const [x, z] of [[-2.3, 9.2], [2.3, 9.2], [-2.3, 18.4], [2.3, 18.4]]) {
+    b.add(M.white, T(new THREE.CylinderGeometry(.06, .28, ceilAt(x, z), 14, 1, true), x, ceilAt(x, z)/2, z));
+    b.add(M.white, T(G.cyl, x, 1.4, z, 0,0,0, .17, .08, .17));
+    ball(b, M.flowerA, r, x + (x < 0 ? .25 : -.25), 1.25, z, .26, 18, .06, .09, 1.6);
+    ball(b, M.green, r, x + (x < 0 ? .25 : -.25), 1.2, z, .3, 10, .06, .09, 1.4);
+  }
+  b.flush(entranceGroup);
+  entranceGroup.visible = mode !== 'pelan';
+  req();
 }
 
 /* ================= ceiling lights ================= */
@@ -932,13 +1014,42 @@ const chandGeo = (() => {
   l.push(T(G.oct, 0, -.82, 0, 0,0,0, .06, .14, .06));
   return merge(l);
 })();
+const goldChand = (() => {
+  const g = [], c = [];
+  g.push(T(G.cylO, 0, .75, 0, 0,0,0, .012, 1.5, .012));
+  g.push(T(G.cyl, 0, -.1, 0, 0,0,0, .07, .55, .07));
+  g.push(T(G.sph, 0, -.42, 0, 0,0,0, .1, .12, .1));
+  for (const [R, y, n] of [[.55, -.3, 10], [.32, .02, 6]]) {
+    g.push(T(new THREE.TorusGeometry(R*.55, .015, 4, 20), 0, y - .06, 0, Math.PI/2, 0, 0));
+    for (let i = 0; i < n; i++) {
+      const a = i/n*Math.PI*2 + (y > 0 ? .3 : 0), x = Math.cos(a)*R, z = Math.sin(a)*R;
+      g.push(T(G.box, x/2, y - .06, z/2, 0, -a, 0, R, .025, .025));
+      g.push(T(G.cyl, x, y - .02, z, 0,0,0, .045, .04, .045));
+      c.push(T(G.cyl, x, y + .07, z, 0,0,0, .02, .14, .02));
+      c.push(T(G.ico, x, y + .17, z, 0,0,0, .03, .05, .03));
+      g.push(T(G.oct, x, y - .12, z, 0,0,0, .02, .05, .02));
+    }
+  }
+  return {gold: merge(g), bulbs: merge(c)};
+})();
 const lanternGeo = { body: new THREE.CylinderGeometry(.18, .18, .42, 10), cap: new THREE.CylinderGeometry(.06, .21, .12, 10).translate(0, .27, 0) };
 function buildLights(){
   disposeGroup(lightsGroup); lightsGroup = new THREE.Group(); scene.add(lightsGroup);
   const st = S.style.lights, glows = [], glowCol = [];
   // spotlights (always)
   for (let z = -15; z <= 15; z += 5) for (const x of [-8, -3, 3, 8]) { glows.push(x, tentY(x) - .1, z); glowCol.push(.82, .9, 1); }
+  // violet uplights along the eaves
+  for (let z = -18; z <= 18; z += 4) for (const x of [-HX + .3, HX - .3]) { glows.push(x, EAVE - .25, z); glowCol.push(.5, .42, 1); }
   if (st === 'chandelier' || st === 'semua') {
+    const pos = [];
+    for (const z of [-12.5, -7.5, -2.5, 2.5, 7.5]) pos.push([0, z]);
+    for (const z of [-10, -2.5, 5]) { pos.push([-6.5, z]); pos.push([6.5, z]); }
+    const gold = new THREE.InstancedMesh(goldChand.gold, M.accent, pos.length), bulbs = new THREE.InstancedMesh(goldChand.bulbs, M.candle, pos.length);
+    [gold, bulbs].forEach(m => { m.userData.keepGeo = true; m.userData.role = 'lights'; });
+    pos.forEach(([x, z], i) => { const y = ceilAt(x, z) - 1.55; _m.makeTranslation(x, y, z); gold.setMatrixAt(i, _m); bulbs.setMatrixAt(i, _m); glows.push(x, y - .15, z); glowCol.push(1, .8, .5); });
+    gold.computeBoundingSphere(); bulbs.computeBoundingSphere(); lightsGroup.add(gold, bulbs);
+  }
+  if (st === 'kristal') {
     const pos = [];
     for (const z of [-12, -6, 0, 6, 12]) pos.push([0, z]);
     for (const z of [-9, 0, 9]) { pos.push([-6.5, z]); pos.push([6.5, z]); }
@@ -1019,9 +1130,10 @@ function buildItemMesh(it){
       break;
     }
     case 'buffet': {
-      clothTable(0, 0, W, D, .78);
-      for (let x = -W/2 + .5; x <= W/2 - .45; x += .9) { box(M.accent, x, .86, 0, .55, .14, .38); b.add(M.accent, T(G.sph, x, .93, 0, 0,0,0, .26, .09, .17)); }
-      box(M.white, 0, 1.6, -D/2 + .05, W, .06, .06);
+      box(M.cloth, 0, .39, 0, W, .78, D);
+      box(M.lace, 0, .7, 0, W + .04, .2, D + .04); box(M.lace, 0, .785, 0, W + .04, .015, D + .04);
+      for (let x = -W/2 + .9; x <= W/2 - .9; x += .85) { box(M.steel, x, .85, 0, .5, .12, .34); b.add(M.steel, T(G.sph, x, .92, 0, 0,0,0, .25, .1, .17)); b.add(M.steel, T(G.sph, x, 1.02, 0, 0,0,0, .03)); }
+      for (const sx of [-1, 1]) { for (let k = 0; k < 3; k++) cyl(M.plate, sx*(W/2 - .3), .84 + k*0, (k - 1)*.28, .13, .16 + k*.04); cyl(M.steel, sx*(W/2 + .45), .3, 0, .22, .6); cyl(M.steel, sx*(W/2 + .45), .66, 0, .24, .12); }
       break;
     }
     case 'cenderahati': {
@@ -1033,7 +1145,7 @@ function buildItemMesh(it){
     }
     case 'photo': {
       box(M.leaf, 0, 1.25, -D/2 + .08, W, 2.5, .12);
-      for (let i = 0; i < 320; i++) { const x = (r() - .5)*W*.98, y = r()*2.45 + .05; b.add(r() < .45 ? M.flowerA : r() < .7 ? M.flowerB : M.leaf2, T(G.ico, x, y, -D/2 + .17 + r()*.08, r()*6, r()*6, r()*6, .07 + r()*.05)); }
+      for (let i = 0; i < 320; i++) { const x = (r() - .5)*W*.98, y = r()*2.45 + .05; b.add(r() < .45 ? M.flowerA : r() < .7 ? M.flowerB : M.green, T(G.ico, x, y, -D/2 + .17 + r()*.08, r()*6, r()*6, r()*6, .07 + r()*.05)); }
       box(M.white, 0, 2.2, -D/2 + .22, 1.6, .3, .04);
       b.add(M.sash, T(new THREE.CircleGeometry(1.1, 32), 0, .015, -.1, -Math.PI/2, 0, 0));
       b.add(M.white, T(new THREE.TorusGeometry(.28, .03, 8, 32), 0, 1.5, D/2 - .3));
@@ -1049,7 +1161,7 @@ function buildItemMesh(it){
     }
     case 'flowerwall': {
       box(M.white, 0, 1.25, -.1, W, 2.5, .1);
-      for (let i = 0; i < 520; i++) { const x = (r() - .5)*W*.98, y = r()*2.45 + .05; b.add(r() < .55 ? M.flowerA : r() < .85 ? M.flowerB : M.leaf2, T(G.ico, x, y, -.02 + r()*.1, r()*6, r()*6, r()*6, .07 + r()*.05)); }
+      for (let i = 0; i < 520; i++) { const x = (r() - .5)*W*.98, y = r()*2.45 + .05; b.add(r() < .55 ? M.flowerA : r() < .85 ? M.flowerB : M.green, T(G.ico, x, y, -.02 + r()*.1, r()*6, r()*6, r()*6, .07 + r()*.05)); }
       for (const sx of [-1, 1]) box(M.accent, sx*W/2, .05, 0, .2, .1, .4);
       break;
     }
@@ -1199,6 +1311,7 @@ function setMode(m, opts = {}){
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
   hall.userData.ceiling.visible = m !== 'pelan';
   if (lightsGroup) lightsGroup.visible = m !== 'pelan';
+  if (entranceGroup) entranceGroup.visible = m !== 'pelan';
   orbit.enabled = m === 'lawat'; plan.enabled = m === 'pelan';
   glide = null; walkMark.visible = false;
   setLabelScale(); S.tables.forEach((t, i) => tableLabels[i]?.position.set(t.x, labelY(), t.z));
@@ -1260,7 +1373,7 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), floorPlane = new T
 function setNDC(e){ const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1); ray.setFromCamera(ndc, cam()); }
 function pick(e){
   setNDC(e);
-  const targets = [tableProxy, ...itemProxies, ...roleMeshes.filter(m => m.visible), ...(pelaminGroup?.children || []), ...(aisleGroup?.children || []), ...(mode !== 'pelan' && lightsGroup ? lightsGroup.children.filter(o => o.isMesh) : [])];
+  const targets = [tableProxy, ...itemProxies, ...roleMeshes.filter(m => m.visible), ...(pelaminGroup?.children || []), ...(aisleGroup?.children || []), ...(entranceGroup?.visible ? entranceGroup.children.filter(o => !o.isInstancedMesh) : []), ...(mode !== 'pelan' && lightsGroup ? lightsGroup.children.filter(o => o.isMesh) : [])];
   const hits = ray.intersectObjects(targets, false);
   for (const h of hits) {
     const o = h.object;
@@ -1641,7 +1754,7 @@ function screenshot(){
   renderer.render(scene, cam());
   canvas.toBlob(b => { if (b) { download('dewan-adibah-hazman.png', b); toast('Gambar disimpan'); } }, 'image/png');
 }
-function rebuildAll(){ applyTheme(false); buildPelamin(); buildAisle(); buildLights(); buildTables(); buildItems(); updateSelVis(); }
+function rebuildAll(){ applyTheme(false); buildPelamin(); buildAisle(); buildLights(); buildEntrance(); buildTables(); buildItems(); updateSelVis(); }
 
 /* ---- event wiring ---- */
 document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => { stopTour(); if (paint !== null && b.dataset.mode !== 'pelan') setPaint(null); setMode(b.dataset.mode); }));
@@ -1666,7 +1779,7 @@ async function act(a, v, el){
     case 'color': S.theme[el.dataset.r] = v; S.preset = 'custom'; setRole(el.dataset.r, new THREE.Color(v)); req(); save(); renderSheet(); break;
     case 'style': {
       const k = el.dataset.k; S.style[k] = k === 'sash' ? +v : v; save(); renderSheet();
-      if (k === 'backdrop') buildPelamin(); else if (k === 'aisle') buildAisle(); else if (k === 'lights') buildLights();
+      if (k === 'backdrop') buildPelamin(); else if (k === 'aisle') buildAisle(); else if (k === 'lights') buildLights(); else if (k === 'entrance') buildEntrance();
       else { buildTables(); if (k === 'sash' && S.items.some(i => i.t === 'beradab')) buildItems(); updateSelVis(); }
       break;
     }
