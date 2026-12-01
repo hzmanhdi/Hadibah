@@ -34,7 +34,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 .ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;text-decoration:none;color:var(--ink)}
 .ib svg{width:22px;height:22px}
 .ttl{flex:1;min-width:0;height:44px;border-radius:14px;padding:3px 14px;display:flex;flex-direction:column;justify-content:center}
-.ttl b{font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.12em;text-transform:uppercase;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl b{font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.05em;text-transform:uppercase;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl small{font-size:11.5px;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl{position:relative}
 #saved{position:absolute;right:12px;bottom:5px;font-style:normal;font-size:11px;color:var(--accent);background:var(--paper);padding-left:6px;opacity:0;transition:opacity .3s}
@@ -179,7 +179,7 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
 #cine{position:fixed;inset:0;z-index:45;display:none;touch-action:none;color:#f6f1e6;overflow:hidden}
 body.cine #cine{display:block}
 body.cine #top,body.cine #modes,body.cine #views,body.cine #tabs,body.cine #sheet,body.cine #joy,body.cine #walkhint,body.cine #banner{display:none}
-#cine::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 40%,transparent 45%,rgba(5,7,12,.55) 100%),linear-gradient(180deg,rgba(5,7,12,.55) 0,transparent 22%,transparent 48%,rgba(5,7,12,.82) 100%)}
+#cine::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 40%,transparent 45%,rgba(5,7,12,.55) 100%),linear-gradient(180deg,rgba(5,7,12,.6) 0,transparent 20%,transparent 36%,rgba(5,7,12,.88) 100%)}
 .cnav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:18px;padding:calc(var(--safeT) + 16px) 20px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
 .brand{display:flex;flex-direction:column;line-height:1;margin-right:auto}
 .brand b{font-family:var(--f-display);font-weight:500;font-size:22px;letter-spacing:.16em}
@@ -191,10 +191,10 @@ body.cine #top,body.cine #modes,body.cine #views,body.cine #tabs,body.cine #shee
 .cta:active{transform:scale(.97)}
 .ghost{height:42px;padding:0 16px;border:1px solid rgba(255,255,255,.45);font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;flex:none}
 .ctext{position:absolute;left:20px;bottom:calc(var(--safeB) + 46px);max-width:min(560px,calc(100% - 110px))}
-.ctext .ey{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--lilac);display:flex;align-items:center;gap:10px}
+.ctext .ey{text-shadow:0 1px 10px rgba(0,0,0,.9);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--lilac);display:flex;align-items:center;gap:10px}
 .ctext .ey::before{content:"";width:28px;height:1px;background:var(--accent)}
-.ctext h1{font-family:var(--f-display);font-weight:500;font-size:clamp(36px,10.5vw,74px);line-height:.98;letter-spacing:.03em;text-transform:uppercase;margin:12px 0 12px;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.ctext p{margin:0 0 20px;font-size:14.5px;line-height:1.55;color:#e5ddcf;max-width:38ch}
+.ctext h1{font-family:var(--f-display);font-weight:500;font-size:clamp(32px,8.6vw,74px);line-height:.98;letter-spacing:.03em;text-transform:uppercase;margin:12px 0 12px;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.ctext p{text-shadow:0 1px 10px rgba(0,0,0,.8);margin:0 0 20px;font-size:14.5px;line-height:1.55;color:#e5ddcf;max-width:38ch}
 .cbtns{display:flex;gap:10px;flex-wrap:wrap}
 .ctext.swap{animation:cswap .7s var(--ease) both}
 @keyframes cswap{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -225,7 +225,7 @@ body.cine #top,body.cine #modes,body.cine #views,body.cine #tabs,body.cine #shee
   .lvl{right:40px;bottom:84px}
   .lvl b{font-size:64px}
 }
-@media (max-width:899px){ .clinks{display:none} .cnav .cta{height:38px;padding:0 13px;font-size:11px} }
+@media (max-width:899px){ .rail button span{display:none} .rail{top:44%} .brand b{font-size:17px;letter-spacing:.12em} .clinks{display:none} .cnav .cta{height:38px;padding:0 13px;font-size:11px} }
 @media (min-width:900px){
   #sheet{left:auto;right:16px;top:calc(var(--safeT) + 64px);bottom:calc(var(--tabH) + 28px);width:390px;height:auto;border-radius:22px}
   #sheet.closed{transform:translateX(440px)}
@@ -1048,7 +1048,7 @@ function buildAisle(){
 let entranceGroup = null;
 const strandGeo = (() => {
   const r = rng(13), f = [], l = [];
-  for (let k = 0; k < 11; k++) f.push(T(G.oct, (r()-.5)*.04, -k*.11 - .08, (r()-.5)*.04, r(), r()*3, r(), .042*(1 - k/15), .05*(1 - k/16), .042*(1 - k/15)));
+  for (let k = 0; k < 14; k++) f.push(T(G.oct, (r()-.5)*.05, -k*.085 - .08, (r()-.5)*.05, r(), r()*3, r(), .032*(1 - k/20), .04*(1 - k/22), .032*(1 - k/20)));
   for (let k = 0; k < 2; k++) l.push(T(G.oct, (r()-.5)*.12, -k*.12, (r()-.5)*.12, 0, r()*3, 0, .09, .03, .05));
   return {f: merge(f), l: merge(l)};
 })();
@@ -1066,7 +1066,7 @@ function buildEntrance(){
   const garland = (x, z) => { for (let k = 0; k < 3; k++) b.add(M.green, T(G.ico, x + (r()-.5)*.3, 3.62 - r()*.35, z + (r()-.5)*.3, r()*6, r()*6, r()*6, .16, .07, .11)); if (r() < .4) b.add(M.flowerA, T(G.ico, x, 3.5, z, 0,0,0, .08)); };
   for (let x = -HX + .2; x <= -4.4; x += .18) garland(x, 5.4);
   for (let z = 5.4; z <= HZ - .2; z += .18) garland(-4.4, z);
-  for (const [x, z] of [[-4.4, 5.4], [-4.4, 12.5], [-4.4, 19.4]]) {
+  for (const [x, z] of [[-11.3, 5.4], [-4.4, 12.5], [-4.4, 19.4]]) {
     b.add(M.white, T(new THREE.CylinderGeometry(.06, .28, ceilAt(x, z), 14, 1, true), x, ceilAt(x, z)/2, z));
     b.add(M.white, T(G.cyl, x, 1.4, z, 0,0,0, .17, .08, .17));
     ball(b, M.flowerA, r, x + .25, 1.25, z, .26, 18, .06, .09, 1.6);
@@ -1605,7 +1605,7 @@ function clampOrbit(){
 }
 /* ================= cinematic tour ================= */
 const STOPS = [
-  {k:'Ketibaan', ey:'Sabtu · 27 November 2027', h:'Walimatul Urus<br>Adibah &amp; Hazman', p:'Selamat datang ke Astana Fartisha, Lahat. Leret untuk berjalan masuk ke dewan.', c:[DOOR_X + 2.8, 2.3, 30.5], l:[DOOR_X, 2.4, 20]},
+  {k:'Ketibaan', ey:'Sabtu · 27.11.2027', h:'Walimatul Urus<br>Adibah &amp; Hazman', p:'Selamat datang ke Astana Fartisha, Lahat. Leret untuk berjalan masuk ke dewan.', c:[DOOR_X + 3.2, 2.9, 34], l:[DOOR_X + .6, 2.7, 20]},
   {k:'Laluan masuk', ey:'Pintu masuk', h:'Disambut<br>bunga gantung', p:'Meja cenderahati, kotak salam dan buffet di sepanjang laluan masuk.', c:[DOOR_X + .2, 1.7, 18.6], l:[DOOR_X - 1.2, 1.7, 8]},
   {k:'Simpang', ey:'Di tengah dewan', h:'Belok ke<br>lorong pengantin', p:'Permaidani merah bertemu lorong utama di sini.', c:[DOOR_X + 1.2, 2.2, 7], l:[0, 1.3, 1.5]},
   {k:'Lorong', ey:'Lorong pengantin', h:'Melangkah<br>ke pelamin', p:'Pasu bunga putih dan tulle di kiri kanan lorong, 55 meja tetamu di sekeliling.', c:[0, 1.65, 3.2], l:[0, 1.9, -19]},
@@ -1661,7 +1661,7 @@ function exitCine(){
   let seen = false; try { seen = !!localStorage.getItem('dewan3d.coach'); } catch {}
   if (!seen) $('#coach').hidden = false;
 }
-(() => {
+function initCine(){
   const el = $('#cine');
   $('.rail').innerHTML = STOPS.map((s, i) => `<li><button data-i="${i}" aria-label="Hentian ${i + 1}: ${s.k}"><span>${s.k}</span><i></i></button></li>`).join('');
   $('.clinks').innerHTML = STOPS.slice(1).map((s, i) => `<button data-i="${i + 1}">${s.k}</button>`).join('');
@@ -1686,7 +1686,7 @@ function exitCine(){
     if (['ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); cineGo(Math.round(cine.tgt) - 1); }
     if (e.key === 'Enter') exitCine();
   });
-})();
+}
 
 function loop(now){
   requestAnimationFrame(loop);
@@ -2048,6 +2048,7 @@ $('#file').addEventListener('change', async e => {
   fitOrtho(); setMode('lawat');
   renderer.render(scene, persp);
   requestAnimationFrame(loop);
+  initCine();
   if (location.hash === '#rancang') { history.replaceState(null, '', location.pathname); setTimeout(() => { let seen = false; try { seen = !!localStorage.getItem('dewan3d.coach'); } catch {} if (!seen) $('#coach').hidden = false; }, 250); }
   else enterCine();
   setTimeout(() => $('#loader').classList.add('off'), 250);
